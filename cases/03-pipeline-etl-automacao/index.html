@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pipeline de conciliação de entregas · @alisonasato</title>
+  <meta name="description" content="Como distinguir uma tentativa de envio de uma entrega confirmada pelo destino?">
+  <meta property="og:title" content="Pipeline de conciliação de entregas · @alisonasato">
+  <meta property="og:description" content="Como distinguir uma tentativa de envio de uma entrega confirmada pelo destino?">
+  <meta property="og:image" content="https://alisonasato.github.io/assets/capa.png">
+  <meta property="og:url" content="https://alisonasato.github.io/cases/03-pipeline-etl-automacao/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alisonasato.github.io/cases/03-pipeline-etl-automacao/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="bar"><div class="wrap top"><a class="brand" href="../../index.html#inicio"><img width="34" height="34" src="../../assets/mark.svg" alt="">@alisonasato</a>
+  <nav id="navigation" aria-label="Principal"><a href="../../index.html#cases" >Cases</a><a href="../../index.html#demo" >Demonstração</a><a href="../../index.html#documentos" >Documentação</a></nav>
+  <a class="github" href="https://github.com/alisonasato" target="_blank" rel="noopener noreferrer" aria-label="GitHub de alisonasato"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0.8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.86-1.34-3.86-1.34-.52-1.3-1.27-1.65-1.27-1.65-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.92 10.92 0 0 1 5.73 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.74.79 1.18 1.81 1.18 3.06 0 4.39-2.68 5.36-5.23 5.64.41.36.78 1.06.78 2.14v3.08c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg><span>GitHub</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+  <button aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div></header>
+<main id="conteudo">
+    <section class="topdoc"><div class="wrap">
+      <a class="crumb" href="../../index.html#cases"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Todos os cases</a>
+      <p class="eyebrow">Case 03 · Simulação</p>
+      <h1>Pipeline de conciliação de entregas</h1>
+      <p class="statement">Como distinguir uma tentativa de envio de uma entrega confirmada pelo destino?</p>
+      <div class="ctas"><a class="button main" href="../../demo.html?etapa=3" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke-width="1.5" d="M6 4q0-1 1-.4l13 7.8q1 .6 0 1.2L7 20.4q-1 .6-1-.4Z"/></svg>Testar a conciliação</a><a class="textlink" href="../../ops-artifacts/runbook-incidentes.html"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H5v20h14V8zM13 2v6h6M8 12h8m-8 4h6"/></svg>Runbook de incidentes</a></div>
+    </div></section>
+    <div class="wrap reading">
+      <aside><p class="label">Nesta página</p><nav aria-label="Índice do conteúdo"><a data-track="a-pergunta-do-fechamento" href="#a-pergunta-do-fechamento">A pergunta do fechamento</a><a data-track="fluxo-de-dados" href="#fluxo-de-dados">Fluxo de dados</a><a data-track="lote-reproduzivel" href="#lote-reproduzivel">Lote reproduzível</a><a data-track="regra-de-atualizacao" href="#regra-de-atualizacao">Regra de atualização</a><a data-track="criterios-de-aceite-do-exercicio" href="#criterios-de-aceite-do-exercicio">Critérios de aceite do exercício</a></nav><a href="https://github.com/alisonasato/alisonasato.github.io/blob/main/cases/03-pipeline-etl-automacao/README.md" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0.8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.86-1.34-3.86-1.34-.52-1.3-1.27-1.65-1.27-1.65-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.92 10.92 0 0 1 5.73 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.74.79 1.18 1.81 1.18 3.06 0 4.39-2.68 5.36-5.23 5.64.41.36.78 1.06.78 2.14v3.08c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> Ver no GitHub</a></aside>
+      <article class="article"><p><strong>Cenário simulado · Engenharia de dados e automação</strong><br>Arquitetura proposta com Python, PostgreSQL, agendamento de lotes e uma visão de exceções para a operação.</p>
+<h2 id="a-pergunta-do-fechamento">A pergunta do fechamento</h2>
+<p>O suporte aprovou o reenvio. A fila avançou. <strong>Quais eventos têm confirmação do destino?</strong> Contar tentativas como se fossem entregas mascara pendências e infla o volume quando o mesmo arquivo é processado duas vezes.</p>
+<p>A unidade do relatório é um evento por cliente. Cada confirmação precisa de um recibo. Uma aprovação isolada mantém o evento pendente. A versão no ETL acompanha o estado da entrega, independentemente da versão do pedido enviado à API.</p>
+<h2 id="fluxo-de-dados">Fluxo de dados</h2>
+<figure class="flow" aria-label="Fluxo do processo"><div class="process"><div class="node">Eventos da integração e recibos</div><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><div class="node">Área bruta com origem e versão</div></div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="question">Contrato válido?</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="row"><div class="node"><b>Não</b>Quarentena com motivo e origem</div><div class="node"><b>Sim</b>Remover repetições e ordenar versões</div></div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="question">Para os registros válidos</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Atualizar apenas versões superiores</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Visão de confirmados e pendentes</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Validar totais e publicar o fechamento</div></figure>
+
+<ul>
+<li><strong>Extrair.</strong> Ler mudanças por posição de ingestão. Reler uma janela de sobreposição para capturar atrasos. Avançar o marcador somente após o commit do lote aceito.</li>
+<li><strong>Transformar.</strong> Validar cliente, ID, versão, estado e recibo. Colapsar cópias idênticas. Duas linhas discordantes na mesma versão interrompem a publicação até revisão.</li>
+<li><strong>Carregar.</strong> Manter uma linha por <code>(tenant_id, event_id)</code>. Uma versão inferior nunca sobrescreve a confirmação mais recente. Preservar no histórico as versões já vistas.</li>
+<li><strong>Entregar.</strong> Publicar totais e motivos de exceção. O suporte recebe as pendências, e o responsável pela origem recebe as linhas em quarentena.</li>
+</ul>
+<h2 id="lote-reproduzivel">Lote reproduzível</h2>
+<p>Todos os registros abaixo pertencem ao cliente fictício <code>org_demo</code>. O sétimo chega somente após a confirmação simulada do reenvio no <a href="../02-agente-rag-operacional/index.html">Case 02</a>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Evento</th>
+<th>Versão</th>
+<th>Situação</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td><code>evt_7718a</code></td>
+<td>1</td>
+<td>Confirmado · <code>rcp_718</code></td>
+<td>Inserir</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>evt_7719a</code></td>
+<td>1</td>
+<td>Confirmado · <code>rcp_719</code></td>
+<td>Inserir</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>evt_7719a</code></td>
+<td>1</td>
+<td>Confirmado · <code>rcp_719</code></td>
+<td>Cópia da linha 02</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>evt_7720a</code></td>
+<td>1</td>
+<td>Confirmado · <code>rcp_720</code></td>
+<td>Inserir</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>evt_7721a</code></td>
+<td>1</td>
+<td>Pendente</td>
+<td>Manter na lista de investigação</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Ausente</td>
+<td>1</td>
+<td>Pendente</td>
+<td>Isolar por falta de ID</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>evt_7721a</code></td>
+<td>2</td>
+<td>Confirmado · <code>rcp_721</code></td>
+<td>Atualizar a linha existente</td>
+</tr>
+</tbody></table></div>
+<p><strong>Balanço inicial.</strong> Seis entradas equivalem a quatro eventos, uma cópia e uma linha inválida. Há três confirmações em quatro eventos válidos, ou 75%.</p>
+<p><strong>Após o recibo.</strong> Sete entradas equivalem a quatro eventos, uma cópia, uma linha inválida e uma versão superada. A cobertura chega a 100% dos quatro eventos válidos. A linha em quarentena continua aberta e impede declarar a origem totalmente conciliada.</p>
+<h2 id="regra-de-atualizacao">Regra de atualização</h2>
+<p>A etapa anterior ao SQL garante no máximo uma linha por chave no lote e rejeita versões conflitantes. No banco, a atualização é condicional.</p>
+<figure class="snippet"><figcaption>SQL<button type="button" data-copy><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span aria-live="polite">Copiar</span></button></figcaption><pre tabindex="0"><code>INSERT INTO delivery_fact AS f
+    (tenant_id, event_id, version, delivery_state, receipt_id)
+SELECT tenant_id, event_id, version, delivery_state, receipt_id
+FROM latest_valid_delivery
+ON CONFLICT (tenant_id, event_id) DO UPDATE
+SET version = EXCLUDED.version,
+    delivery_state = EXCLUDED.delivery_state,
+    receipt_id = EXCLUDED.receipt_id
+WHERE EXCLUDED.version &gt; f.version;</code></pre></figure>
+
+<p>O relatório consulta a tabela de fatos após a validação das contagens. Se houver quebra de contrato em massa ou divergência de totais, manter a última visão válida identificada com o horário de atualização e avisar a operação.</p>
+<h2 id="criterios-de-aceite-do-exercicio">Critérios de aceite do exercício</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Experimento</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Processar as seis linhas iniciais em uma base vazia</td>
+<td>4 inserções, 1 duplicata, 1 linha em quarentena</td>
+</tr>
+<tr>
+<td>Aprovar o reenvio e processar de novo</td>
+<td>1 atualização, 0 inserções, recibo <code>rcp_721</code></td>
+</tr>
+<tr>
+<td>Repetir o mesmo lote</td>
+<td>0 alterações nos fatos e nenhuma nova exceção para a mesma linha</td>
+</tr>
+<tr>
+<td>Receber a versão 1 depois da versão 2</td>
+<td>Preservar o recibo da versão 2</td>
+</tr>
+</tbody></table></div>
+<p>Na <a href="../../demo.html?etapa=3" target="_blank" rel="noopener noreferrer">demonstração local</a>, o lote inteiro cabe em memória. A implantação incremental exigiria medir o atraso entre fonte e relatório, o volume de rejeições por motivo e a idade da pendência mais antiga. Os percentuais acima descrevem apenas o lote sintético.</p>
+<p><a href="../01-integracao-api/index.html">Voltar ao fluxo da API</a> · <a href="../../ops-artifacts/runbook-incidentes.html">Tratar um incidente de conciliação</a></p>
+<a class="next" href="../../cases/01-integracao-api/index.html"><small>Voltar ao primeiro case</small><b>Integração de API</b><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article>
+    </div></main>
+<footer><div class="wrap bottom"><a class="brand" href="../../index.html#inicio"><img width="34" height="34" src="../../assets/mark.svg" alt="">@alisonasato</a><a href="https://github.com/alisonasato/alisonasato.github.io" target="_blank" rel="noopener noreferrer">Código do portfólio <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 14-14M6 5h13v13"/></svg></a><a href="#inicio">Topo <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body></html>

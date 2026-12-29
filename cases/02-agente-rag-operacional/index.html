@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Copiloto de operações e triagem técnica · @alisonasato</title>
+  <meta name="description" content="Como sugerir uma resposta com fontes e manter o reenvio sob aprovação humana?">
+  <meta property="og:title" content="Copiloto de operações e triagem técnica · @alisonasato">
+  <meta property="og:description" content="Como sugerir uma resposta com fontes e manter o reenvio sob aprovação humana?">
+  <meta property="og:image" content="https://alisonasato.github.io/assets/capa.png">
+  <meta property="og:url" content="https://alisonasato.github.io/cases/02-agente-rag-operacional/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alisonasato.github.io/cases/02-agente-rag-operacional/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script defer src="../../assets/site.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="bar"><div class="wrap top"><a class="brand" href="../../index.html#inicio"><img width="34" height="34" src="../../assets/mark.svg" alt="">@alisonasato</a>
+  <nav id="navigation" aria-label="Principal"><a href="../../index.html#cases" >Cases</a><a href="../../index.html#demo" >Demonstração</a><a href="../../index.html#documentos" >Documentação</a></nav>
+  <a class="github" href="https://github.com/alisonasato" target="_blank" rel="noopener noreferrer" aria-label="GitHub de alisonasato"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0.8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.86-1.34-3.86-1.34-.52-1.3-1.27-1.65-1.27-1.65-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.92 10.92 0 0 1 5.73 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.74.79 1.18 1.81 1.18 3.06 0 4.39-2.68 5.36-5.23 5.64.41.36.78 1.06.78 2.14v3.08c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg><span>GitHub</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+  <button aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div></header>
+<main id="conteudo">
+    <section class="topdoc"><div class="wrap">
+      <a class="crumb" href="../../index.html#cases"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Todos os cases</a>
+      <p class="eyebrow">Case 02 · Relato anonimizado</p>
+      <h1>Copiloto de operações e triagem técnica</h1>
+      <p class="statement">Como sugerir uma resposta com fontes e manter o reenvio sob aprovação humana?</p>
+      <div class="ctas"><a class="button main" href="https://alisonasato.github.io/fde-desk/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke-width="1.5" d="M6 4q0-1 1-.4l13 7.8q1 .6 0 1.2L7 20.4q-1 .6-1-.4Z"/></svg>Testar o FDE Desk</a><a class="textlink" href="../../cases/02-agente-rag-operacional/evals-e-guardrails.html"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H5v20h14V8zM13 2v6h6M8 12h8m-8 4h6"/></svg>Avaliações e guardrails</a></div>
+    </div></section>
+    <div class="wrap reading">
+      <aside><p class="label">Nesta página</p><nav aria-label="Índice do conteúdo"><a data-track="a-decisao-que-consumia-o-tempo-do-analista" href="#a-decisao-que-consumia-o-tempo-do-analista">A decisão que consumia o tempo do analista</a><a data-track="da-pergunta-ao-rascunho" href="#da-pergunta-ao-rascunho">Da pergunta ao rascunho</a><a data-track="um-chamado-de-ponta-a-ponta" href="#um-chamado-de-ponta-a-ponta">Um chamado de ponta a ponta</a><a data-track="incidentes-que-mudaram-o-projeto" href="#incidentes-que-mudaram-o-projeto">Incidentes que mudaram o projeto</a><a data-track="resultados-relatados-e-proximos-criterios" href="#resultados-relatados-e-proximos-criterios">Resultados relatados e próximos critérios</a></nav><a href="https://github.com/alisonasato/alisonasato.github.io/blob/main/cases/02-agente-rag-operacional/README.md" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0.8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.86-1.34-3.86-1.34-.52-1.3-1.27-1.65-1.27-1.65-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.92 10.92 0 0 1 5.73 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.74.79 1.18 1.81 1.18 3.06 0 4.39-2.68 5.36-5.23 5.64.41.36.78 1.06.78 2.14v3.08c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> Ver no GitHub</a></aside>
+      <article class="article"><p>Na demonstração pública, o navegador simula o ERP e sugere respostas com base no manual e no histórico. A versão Docker permite testar a integração com Gemini, FastAPI e PostgreSQL com pgvector.</p>
+<p><strong>IA aplicada · RAG e agente com aprovação humana</strong><br>Relato de produção anonimizado, reproduzido aqui em um sandbox local. A arquitetura do projeto original usa Python, FastAPI, PostgreSQL com pgvector, Redis, APIs OpenAI ou Anthropic e Docker.</p>
+<h2 id="a-decisao-que-consumia-o-tempo-do-analista">A decisão que consumia o tempo do analista</h2>
+<p>Um cliente pede que a equipe reenvie um webhook. Para responder, o analista consulta o manual da integração, procura incidentes parecidos, verifica a situação no ERP e tenta descobrir se o destino já recebeu o evento. Na operação B2B descrita, cruzar essas fontes consumia <strong>15 a 25 minutos por chamado</strong>.</p>
+<p>O primeiro objetivo foi reduzir o tempo de investigação sem transferir ao modelo a decisão de efetuar uma mudança. O copiloto usa geração aumentada por recuperação (RAG) para localizar trechos do manual e redigir uma resposta com fontes. O agente consulta o estado do pedido e prepara uma ação quando as regras permitem. O analista continua responsável pelo envio da resposta. Reenvios, alterações de status e créditos passam por autorização específica.</p>
+<h2 id="da-pergunta-ao-rascunho">Da pergunta ao rascunho</h2>
+<figure class="flow" aria-label="Fluxo do processo"><div class="process"><div class="node">Ticket no CRM</div><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><div class="node">Identificar cliente e mascarar dados pessoais</div></div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="question">Classificar intenção</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="row"><div class="lane"><b>Orientação documental</b><div class="node">Filtrar acesso e vigência</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Busca híbrida e reordenação</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Rascunho com fonte ou abstenção</div></div><div class="lane"><b>Diagnóstico operacional</b><div class="node">Consultar ERP e destino em segundo plano</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Anexar evidência ao chamado</div></div></div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="node">Revisão do analista</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="question">Ação elegível pelas regras?</div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="row"><div class="node"><b>Não</b>Manter bloqueio e explicar motivo</div><div class="node"><b>Sim</b>Aprovação humana</div></div><span class="arrow"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><div class="row"><div class="node"><b>Aprovação rejeitada</b>Registrar decisão para avaliação</div><div class="node"><b>Aprovação concedida</b>Revalidar e executar comando idempotente</div></div></figure>
+
+<h3>Três escolhas de engenharia</h3>
+<ol>
+<li><strong>Preservar termos exatos.</strong> Um código como <code>ERR_4022</code> é uma pista valiosa. A busca lexical com BM25 localiza o código, e a busca vetorial recupera descrições equivalentes. A reordenação considera apenas documentos autorizados e vigentes.</li>
+<li><strong>Separar consulta de alteração.</strong> A consulta ao ERP tem escopo de leitura. O serviço de regras valida o tipo de ação, o estado atual e os limites aplicáveis. A confiança do modelo serve para diagnóstico. Somente o executor autorizado pode gravar uma alteração.</li>
+<li><strong>Retirar a espera do ERP do caminho do rascunho.</strong> O analista pode ler uma orientação documental enquanto a fila Redis processa o diagnóstico. A ausência da resposta externa fica visível e bloqueia ações dependentes dela.</li>
+</ol>
+<h2 id="um-chamado-de-ponta-a-ponta">Um chamado de ponta a ponta</h2>
+<p>No exemplo <code>TCK-98412</code>, o manual de integração v3, seção 4.2, orienta o procedimento de retentativa. O registro operacional informa o erro 504 das 14h12. <strong>O manual explica a regra e o registro sustenta o fato.</strong> O sandbox acrescenta uma consulta simulada ao destino que confirma a ausência de entrega e o suporte à deduplicação.</p>
+<figure class="snippet"><figcaption>JSON<button type="button" data-copy><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span aria-live="polite">Copiar</span></button></figcaption><pre tabindex="0"><code>{
+  &quot;ticket_id&quot;: &quot;TCK-98412&quot;,
+  &quot;intent&quot;: &quot;reprocessamento_webhook&quot;,
+  &quot;confidence&quot;: 0.93,
+  &quot;draft_response&quot;: &quot;Identificamos falha 504 no endpoint de destino às 14:12. O reenvio já foi preparado e aguarda liberação.&quot;,
+  &quot;citations&quot;: [
+    {
+      &quot;doc&quot;: &quot;manual-integracao-v3.pdf&quot;,
+      &quot;section&quot;: &quot;4.2 Retentativas&quot;,
+      &quot;chunk_id&quot;: &quot;chk_109&quot;
+    }
+  ],
+  &quot;proposed_action&quot;: {
+    &quot;tool&quot;: &quot;trigger_webhook_retry&quot;,
+    &quot;requires_human_approval&quot;: true,
+    &quot;params&quot;: {
+      &quot;event_id&quot;: &quot;evt_7721a&quot;,
+      &quot;idempotency_key&quot;: &quot;retry-TCK-98412&quot;
+    }
+  }
+}</code></pre></figure>
+
+<p>O contrato acima representa a proposta antes da decisão. O executor obtém a identidade do cliente e as permissões do contexto autenticado. Se o destino já tiver confirmado a entrega, a proposta perde validade. Uma rejeição encerra a proposta e preserva o histórico.</p>
+<h2 id="incidentes-que-mudaram-o-projeto">Incidentes que mudaram o projeto</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Falha relatada</th>
+<th>O que o analista via</th>
+<th>Correção e prova de regressão</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Um manual obsoleto subia no ranking</td>
+<td>Orientações conflitantes sobre a política atual</td>
+<td>Exigir metadados na ingestão e aplicar o filtro de vigência antes de reordenar. Testar uma versão antiga com pontuação maior</td>
+</tr>
+<tr>
+<td>Consultas ao ERP acima de 8 s esgotavam o tempo do worker</td>
+<td>Ticket sem rascunho</td>
+<td>Separar a consulta via fila Redis. O relato indica rascunho documental em cerca de 2 s, com diagnóstico posterior. Testar indisponibilidade e retorno tardio</td>
+</tr>
+</tbody></table></div>
+<p>O <a href="../../ops-artifacts/postmortem-exemplo.html">postmortem de exemplo</a> transforma o segundo incidente em exercício de plantão com uma linha do tempo sintética.</p>
+<h2 id="resultados-relatados-e-proximos-criterios">Resultados relatados e próximos critérios</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Resultado informado</th>
+<th>Como reproduzir a medição em um piloto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tempo médio operacional</td>
+<td>Cerca de <strong>18 min para 4 min</strong> por ticket elegível</td>
+<td>Somar minutos de trabalho ativo e dividir pelo número de tickets elegíveis em cada período, segmentando por intenção</td>
+</tr>
+<tr>
+<td>Adoção</td>
+<td><strong>82%</strong> dos rascunhos enviados com pouca ou nenhuma edição</td>
+<td>Dividir os envios aceitos pelo total de rascunhos gerados, com critério de edição definido antes do piloto</td>
+</tr>
+<tr>
+<td>Reutilização</td>
+<td>Ingestão, mascaramento e avaliações empacotados em um template interno</td>
+<td>Medir o tempo para incluir uma nova base e rodar a mesma suíte de regressão</td>
+</tr>
+</tbody></table></div>
+<p>Os tempos arredondados representam aproximadamente <strong>14 minutos poupados por ticket</strong>. O relato original indica redução de 77%. Como os valores de partida são aproximados e não há amostra bruta, a comparação deve ser lida como estimativa.</p>
+<p>Para expandir o uso, começar em modo de observação, registrar divergências com o analista e liberar uma intenção por vez. Qualquer efeito sem autorização suspende as escritas. O atendimento documental pode seguir se a base continuar confiável.</p>
+<p><a href="../../demo.html?etapa=2" target="_blank" rel="noopener noreferrer">Experimentar o copiloto</a> · <a href="evals-e-guardrails.html">Ver as avaliações</a> · <a href="../03-pipeline-etl-automacao/index.html">Conferir a entrega no ETL</a></p>
+<a class="next" href="../../cases/03-pipeline-etl-automacao/index.html"><small>Próximo case</small><b>Conciliação de entregas</b><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article>
+    </div></main>
+<footer><div class="wrap bottom"><a class="brand" href="../../index.html#inicio"><img width="34" height="34" src="../../assets/mark.svg" alt="">@alisonasato</a><a href="https://github.com/alisonasato/alisonasato.github.io" target="_blank" rel="noopener noreferrer">Código do portfólio <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 14-14M6 5h13v13"/></svg></a><a href="#inicio">Topo <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body></html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://alisonasato.github.io/</loc></url>
+  <url><loc>https://alisonasato.github.io/cases/01-integracao-api/</loc></url>
+  <url><loc>https://alisonasato.github.io/cases/02-agente-rag-operacional/</loc></url>
+  <url><loc>https://alisonasato.github.io/cases/03-pipeline-etl-automacao/</loc></url>
+  <url><loc>https://alisonasato.github.io/cases/01-integracao-api/adr-001-fila-idempotencia.html</loc></url>
+  <url><loc>https://alisonasato.github.io/cases/02-agente-rag-operacional/evals-e-guardrails.html</loc></url>
+  <url><loc>https://alisonasato.github.io/ops-artifacts/runbook-incidentes.html</loc></url>
+  <url><loc>https://alisonasato.github.io/ops-artifacts/postmortem-exemplo.html</loc></url>
+</urlset>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Runbook de incidentes · @alisonasato</title>
+  <meta name="description" content="Consulte os procedimentos para indisponibilidade, atrasos e divergências.">
+  <meta property="og:title" content="Runbook de incidentes · @alisonasato">
+  <meta property="og:description" content="Consulte os procedimentos para indisponibilidade, atrasos e divergências.">
+  <meta property="og:image" content="https://alisonasato.github.io/assets/capa.png">
+  <meta property="og:url" content="https://alisonasato.github.io/ops-artifacts/runbook-incidentes.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alisonasato.github.io/ops-artifacts/runbook-incidentes.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="bar"><div class="wrap top"><a class="brand" href="../index.html#inicio"><img width="34" height="34" src="../assets/mark.svg" alt="">@alisonasato</a>
+  <nav id="navigation" aria-label="Principal"><a href="../index.html#cases" >Cases</a><a href="../index.html#demo" >Demonstração</a><a href="../index.html#documentos" >Documentação</a></nav>
+  <a class="github" href="https://github.com/alisonasato" target="_blank" rel="noopener noreferrer" aria-label="GitHub de alisonasato"><svg class="icon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0.8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.86-1.34-3.86-1.34-.52-1.3-1.27-1.65-1.27-1.65-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.92 10.92 0 0 1 5.73 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.74.79 1.18 1.81 1.18 3.06 0 4.39-2.68 5.36-5.23 5.64.41.36.78 1.06.78 2.14v3.08c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg><span>GitHub</span><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+  <button aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="icon" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div></header>
+<main id="conteudo">
+    <section class="topdoc"><div class="wrap">
+      <a class="crumb" href="../index.html#documentos"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Documentação técnica</a>
+      <p class="eyebrow">Plantão</p>
+      <h1>Runbook de incidentes</h1>
+      <p class="statement">Consulte os procedimentos para indisponibilidade, atrasos e divergências.</p>
+      <div class="ctas"><a class="button secondary" href="../index.html#documentos"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Documentação</a><a class="textlink" href="../cases/03-pipeline-etl-automacao/index.html">Ler o case relacionado <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </div></section>
+    <div class="wrap reading">
+      <aside><p class="label">Nesta página</p><nav aria-label="Índice do conteúdo"><a data-track="primeiros-cinco-minutos" href="#primeiros-cinco-minutos">Primeiros cinco minutos</a><a data-track="a-erro-504-ou-fila-acumulada" href="#a-erro-504-ou-fila-acumulada">A · Erro 504 ou fila acumulada</a><a data-track="b-erp-lento-ou-ticket-sem-rascunho" href="#b-erp-lento-ou-ticket-sem-rascunho">B · ERP lento ou ticket sem rascunho</a><a data-track="c-fonte-vencida-ou-resposta-sem-suporte" href="#c-fonte-vencida-ou-resposta-sem-suporte">C · Fonte vencida ou resposta sem suporte</a><a data-track="d-relatorio-divergente" href="#d-relatorio-divergente">D · Relatório divergente</a><a data-track="comunicacao-e-encerramento" href="#comunicacao-e-encerramento">Comunicação e encerramento</a></nav><a href="https://github.com/alisonasato/alisonasato.github.io/blob/main/ops-artifacts/runbook-incidentes.md" target="_blank" rel="noopener noreferrer"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 0.8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.7-3.86-1.34-3.86-1.34-.52-1.3-1.27-1.65-1.27-1.65-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.52-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.92 10.92 0 0 1 5.73 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.74.79 1.18 1.81 1.18 3.06 0 4.39-2.68 5.36-5.23 5.64.41.36.78 1.06.78 2.14v3.08c0 .31.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> Ver no GitHub</a></aside>
+      <article class="article"><p><strong>Escopo do exercício.</strong> Integração, copiloto e conciliação. Os limites e papéis abaixo são propostas para um piloto. O protótipo local não opera serviços externos.</p>
+<h2 id="primeiros-cinco-minutos">Primeiros cinco minutos</h2>
+<ol>
+<li>Registrar horário com fuso, cliente, serviço, identificador do evento, ticket e última versão implantada. Manter o relato compartilhado livre de corpos de requisição e dados pessoais.</li>
+<li>Verificar se há efeito indevido, possibilidade de duplicação ou dados de outro cliente. Se houver, <strong>suspender as escritas do escopo afetado</strong> e preservar as evidências. Se o escopo for incerto, ampliar a suspensão.</li>
+<li>Nomear uma pessoa para coordenar o incidente e outra para atualizar suporte e operação. Separar a contagem de tickets, a de eventos únicos e a de tentativas.</li>
+<li>Correlacionar o aceite da API, o comando na fila, o recibo no destino e o fato no relatório. Uma confirmação requer evidência do destino.</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Severidade proposta</th>
+<th>Acionamento</th>
+<th>Coordenação e comunicação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>Efeito indevido, dados cruzados entre clientes ou perda de rastreabilidade</td>
+<td>Plantonista suspende o fluxo, aciona liderança e responsáveis por privacidade quando aplicável, atualiza a cada 15 min</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Rascunhos bloqueados, fila acima de 5 min ou fechamento comprometido</td>
+<td>Responsável pelo serviço coordena a mitigação e atualiza a cada 30 min</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Falha isolada recuperável com o fluxo manual</td>
+<td>Suporte registra evidência e acompanha até a resolução</td>
+</tr>
+</tbody></table></div>
+<h2 id="a-erro-504-ou-fila-acumulada">A · Erro 504 ou fila acumulada</h2>
+<ul>
+<li><strong>Diagnosticar.</strong> Buscar a chave do cliente e evento na entrada e na outbox. Conferir tentativas, idade da fila, resposta do parceiro e validade da deduplicação.</li>
+<li><strong>Conter.</strong> Pausar a entrega ao destino afetado se houver risco de duplicidade. Preservar a fila. Não reenviar em massa.</li>
+<li><strong>Decidir.</strong> Com recibo, registrar a confirmação e ir para a conciliação. Com ausência confirmada e referência idempotente válida, obter aprovação para uma proposta. Com estado desconhecido, manter o bloqueio e acionar o parceiro.</li>
+<li><strong>Recuperar.</strong> Revalidar o estado, processar um evento de controle autorizado e conferir o recibo. Aumentar o volume gradualmente. Recuar se houver efeito duplicado ou crescimento contínuo da fila.</li>
+</ul>
+<p>Consulta ilustrativa, somente leitura, para as tabelas do <a href="../cases/01-integracao-api/adr-001-fila-idempotencia.html">ADR 001</a>. Usar parâmetros vinculados pelo cliente SQL.</p>
+<figure class="snippet"><figcaption>SQL<button type="button" data-copy><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span aria-live="polite">Copiar</span></button></figcaption><pre tabindex="0"><code>SELECT e.event_id, e.received_at, o.command_id, o.state
+FROM inbound_event AS e
+LEFT JOIN delivery_outbox AS o
+    ON o.tenant_id = e.tenant_id AND o.event_id = e.event_id
+WHERE e.tenant_id = :tenant_id AND e.event_id = :event_id
+ORDER BY o.command_id;</code></pre></figure>
+
+<h2 id="b-erp-lento-ou-ticket-sem-rascunho">B · ERP lento ou ticket sem rascunho</h2>
+<ul>
+<li>Comparar P95 do primeiro rascunho, tempo de consulta ao ERP e volume pendente. Verificar se as duas etapas estão esperando o mesmo worker.</li>
+<li>Ativar o modo documental. Mostrar que a consulta continua pendente e suspender ações que dependem do ERP. Direcionar urgências ao fluxo manual.</li>
+<li>Se o problema surgiu após uma alteração, restaurar a última versão validada que separa consulta e rascunho. Manter pendências identificadas para retomada.</li>
+<li>Testar um chamado com resposta tardia. O diagnóstico deve aparecer uma vez, anexado ao ticket correto, sem substituir a edição do analista. Confirmar P95 abaixo de 4,5 s por duas janelas de 5 min com tráfego antes da retomada.</li>
+</ul>
+<h2 id="c-fonte-vencida-ou-resposta-sem-suporte">C · Fonte vencida ou resposta sem suporte</h2>
+<ul>
+<li>Guardar identificadores dos trechos, versão da base e horário da consulta. Conferir cliente, permissões, início e fim da vigência.</li>
+<li>Desativar a coleção afetada, invalidar o cache correspondente e encaminhar essas perguntas para revisão humana. Se houver indício de exposição entre clientes, tratar como P1.</li>
+<li>Restaurar a última coleção validada. Executar os testes de versão antiga, política ausente e isolamento. Solicitar revisão das respostas afetadas ao responsável pelo conteúdo.</li>
+</ul>
+<h2 id="d-relatorio-divergente">D · Relatório divergente</h2>
+<ul>
+<li>Fixar o último fechamento válido. Comparar entradas com eventos válidos, cópias, versões superadas e linhas isoladas. Identificar o lote e a posição de leitura.</li>
+<li>Recibos conflitantes na mesma versão exigem revisão da fonte. Corrigir por nova versão rastreável. A quarentena deve manter identificação de origem e motivo.</li>
+<li>Reprocessar em área de validação. Conferir contagens, amostrar recibos e repetir o lote. A segunda execução deve produzir zero alterações. Só então publicar e avançar o marcador.</li>
+</ul>
+<h2 id="comunicacao-e-encerramento">Comunicação e encerramento</h2>
+<blockquote>
+<p><strong>Exemplo de atualização, 14h20 BRT.</strong> A consulta ao ERP está lenta. O suporte já pode consultar o manual e preparar respostas. Reenvios que dependem da consulta continuam suspensos. A equipe de integrações está validando a retomada. Próxima atualização às 14h50 BRT.</p>
+</blockquote>
+<p>Encerrar quando o fluxo de controle passar, cada evento afetado tiver recibo ou pendência atribuída, e a equipe de suporte conhecer as restrições restantes. Registrar impacto, linha do tempo, evidências, responsáveis e prazos no <a href="postmortem-exemplo.html">postmortem</a>.</p>
+<a class="next" href="../index.html#documentos"><small>Voltar ao portfólio</small><b>Documentação técnica</b><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article>
+    </div></main>
+<footer><div class="wrap bottom"><a class="brand" href="../index.html#inicio"><img width="34" height="34" src="../assets/mark.svg" alt="">@alisonasato</a><a href="https://github.com/alisonasato/alisonasato.github.io" target="_blank" rel="noopener noreferrer">Código do portfólio <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 14-14M6 5h13v13"/></svg></a><a href="#inicio">Topo <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body></html>
